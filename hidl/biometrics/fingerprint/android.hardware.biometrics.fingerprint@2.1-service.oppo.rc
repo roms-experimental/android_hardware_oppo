@@ -1,4 +1,10 @@
 on boot
+    # The stock service injects navigation key/abs events through uinput.
+    # Stock does this in /system/init.oppo.fingerprints.rc, which is not
+    # present on AOSP/LineageOS.
+    chown system system /dev/uinput
+    chmod 0660 /dev/uinput
+
     #for goodix_fp.
     chown system system /dev/goodix_fp
 
