@@ -50,7 +50,7 @@ interface IBiometricsFingerprint {
 
   setTouchEventListener() generates (RequestStatus debugErrno);
 
-  setFingerKeymode() generates (RequestStatus debugErrno);
+  setFingerKeymode(uint32_t mode) generates (RequestStatus debugErrno);
 
   dynamicallyConfigLog(uint32_t log) generates (RequestStatus debugErrno);
   
@@ -62,11 +62,13 @@ interface IBiometricsFingerprint {
 
   getEnrollmentTotalTimes() generates (RequestStatus debugErrno);
 
+  setScreenState(FingerprintScreenState state) generates (RequestStatus debugErrno);
+
   getEngineeringInfo(uint32_t info) generates (RequestStatus debugErrno);
 
-  touchUp() generates (RequestStatus debugErrno);
-  
   touchDown() generates (RequestStatus debugErrno);
+
+  touchUp() generates (RequestStatus debugErrno);
 
   sendFingerprintCmd(int32_t cmd, vec<int8_t> CmdId) generates (RequestStatus debugErrno);
 
