@@ -1,0 +1,1 @@
+allow hal_fingerprint_oppo vendor_sysfs_fps_attr:dir search;
