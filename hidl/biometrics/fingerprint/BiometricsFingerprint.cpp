@@ -51,7 +51,7 @@ public:
 
     OppoClientCallback(sp<android::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> clientCallback) : mClientCallback(clientCallback) {}
     Return<void> onEnrollResult(uint64_t deviceId, uint32_t fingerId,
-        uint32_t groupId, uint32_t remaining) {
+        uint32_t groupId, uint32_t remaining) override {
         ALOGE("onEnrollResult %" PRIu64 " %u %u %u", deviceId, fingerId, groupId, remaining);
         if(mClientCallback != nullptr)
             mClientCallback->onEnrollResult(deviceId, fingerId, groupId, remaining);
@@ -59,7 +59,7 @@ public:
     }
 
     Return<void> onAcquired(uint64_t deviceId, vendor::oppo::hardware::biometrics::fingerprint::V2_1::FingerprintAcquiredInfo acquiredInfo,
-        int32_t vendorCode) {
+        int32_t vendorCode) override {
         ALOGE("onAcquired %" PRIu64 " %d", deviceId, vendorCode);
         if(mClientCallback != nullptr)
             mClientCallback->onAcquired(deviceId, OppoToAOSPFingerprintAcquiredInfo(acquiredInfo), vendorCode);
@@ -67,14 +67,14 @@ public:
     }
 
     Return<void> onAuthenticated(uint64_t deviceId, uint32_t fingerId, uint32_t groupId,
-        const hidl_vec<uint8_t>& token) {
+        const hidl_vec<uint8_t>& token) override {
         ALOGE("onAuthenticated %" PRIu64 " %u %u", deviceId, fingerId, groupId);
         if(mClientCallback != nullptr)
             mClientCallback->onAuthenticated(deviceId, fingerId, groupId, token);
         return Void();
     }
 
-    Return<void> onError(uint64_t deviceId, vendor::oppo::hardware::biometrics::fingerprint::V2_1::FingerprintError error, int32_t vendorCode) {
+    Return<void> onError(uint64_t deviceId, vendor::oppo::hardware::biometrics::fingerprint::V2_1::FingerprintError error, int32_t vendorCode) override {
         ALOGE("onError %" PRIu64 " %d", deviceId, vendorCode);
         if(error == vendor::oppo::hardware::biometrics::fingerprint::V2_1::FingerprintError::ERROR_CANCELED) {
             receivedCancel = true;
@@ -85,7 +85,7 @@ public:
     }
 
     Return<void> onRemoved(uint64_t deviceId, uint32_t fingerId, uint32_t groupId,
-        uint32_t remaining) {
+        uint32_t remaining) override {
         ALOGE("onRemoved %" PRIu64 " %" PRIu32, deviceId, fingerId);
         if(mClientCallback != nullptr)
             mClientCallback->onRemoved(deviceId, fingerId, groupId, remaining);
@@ -93,7 +93,7 @@ public:
     }
 
     Return<void> onEnumerate(uint64_t deviceId, uint32_t fingerId, uint32_t groupId,
-        uint32_t remaining) {
+        uint32_t remaining) override {
         receivedEnumerate = true;
         ALOGE("onEnumerate %" PRIu64 " %u %u %u", deviceId, fingerId, groupId, remaining);
         if(mClientCallback != nullptr)
@@ -101,9 +101,9 @@ public:
         return Void();
     }
 
-    Return<void> onTouchUp(uint64_t deviceId) { return Void(); }
-    Return<void> onTouchDown(uint64_t deviceId) { return Void(); }
-    Return<void> onSyncTemplates(uint64_t deviceId, const hidl_vec<uint32_t>& fingerId, uint32_t remaining) {
+    Return<void> onTouchDown(uint64_t deviceId) override { return Void(); }
+    Return<void> onTouchUp(uint64_t deviceId) override { return Void(); }
+    Return<void> onSyncTemplates(uint64_t deviceId, const hidl_vec<uint32_t>& fingerId, uint32_t remaining) override {
         ALOGE("onSyncTemplates %" PRIu64 " %zu %" PRIu32, deviceId, fingerId.size(), remaining);
         myDeviceId = deviceId;
 
@@ -114,10 +114,10 @@ public:
 
         return Void();
     }
-    Return<void> onFingerprintCmd(int32_t cmdId, const hidl_vec<int8_t>& result, uint32_t remaining) { return Void(); }
-    Return<void> onImageInfoAcquired(uint32_t type, uint32_t quality, uint32_t match_score) { return Void(); }
-    Return<void> onMonitorEventTriggered(uint32_t type, const hidl_string& data) { return Void(); }
-    Return<void> onEngineeringInfoUpdated(uint32_t length, const hidl_vec<uint32_t>& keys, const hidl_vec<hidl_string>& values) { return Void(); }
+    Return<void> onFingerprintCmd(int32_t cmdId, const hidl_vec<int8_t>& result, uint32_t remaining) override { return Void(); }
+    Return<void> onImageInfoAcquired(uint32_t type, uint32_t quality, uint32_t match_score) override { return Void(); }
+    Return<void> onMonitorEventTriggered(uint32_t type, const hidl_string& data) override { return Void(); }
+    Return<void> onEngineeringInfoUpdated(uint32_t length, const hidl_vec<uint32_t>& keys, const hidl_vec<hidl_string>& values) override { return Void(); }
 
 private:
 
