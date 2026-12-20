@@ -255,7 +255,13 @@ Return<RequestStatus> BiometricsFingerprint::setActiveGroup(uint32_t gid,
 
 Return<RequestStatus> BiometricsFingerprint::authenticate(uint64_t operationId, uint32_t gid)  {
     ALOGE("auth");
-    return OppoToAOSPRequestStatus(mOppoBiometricsFingerprint->authenticate(operationId, gid));
+    // The stock service's plain authenticate() is an empty stub that reports
+    // SYS_OK without starting a scan (RMX1911EX 11.C.83); the real identify
+    // flow is behind authenticateAsType(), which ColorOS always calls. The
+    // type argument is ignored by the egis implementation.
+    return OppoToAOSPRequestStatus(mOppoBiometricsFingerprint->authenticateAsType(
+            operationId, gid,
+            vendor::oppo::hardware::biometrics::fingerprint::V2_1::FingerprintAuthType::TYPE_KEYGUARD));
 }
 
 } // namespace implementation
