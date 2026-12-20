@@ -3,11 +3,18 @@ persist.oppo.mm.    u:object_r:exported_system_prop:s0
 sys.oppo.mm.        u:object_r:exported_system_prop:s0
 
 # Camera
+camera.dual.calibration.    u:object_r:oppo_camera_prop:s0
+camera.llvd.preview.disable u:object_r:oppo_camera_prop:s0
+camera.platform.type        u:object_r:oppo_camera_prop:s0
+camera.rear.num             u:object_r:oppo_camera_prop:s0
+camera.wide.distortion.     u:object_r:oppo_camera_prop:s0
 oppo.camera.                u:object_r:oppo_camera_prop:s0
-sys.oppo.camera.            u:object_r:oppo_camera_prop:s0
 persist.arcsoft.camera.     u:object_r:oppo_camera_prop:s0
 persist.camera.             u:object_r:oppo_camera_prop:s0
+persist.mtk.camera.         u:object_r:oppo_camera_prop:s0
 persist.oppo.camera.        u:object_r:oppo_camera_prop:s0
+ro.camera.dualcam.type      u:object_r:oppo_camera_prop:s0
+sys.oppo.camera.            u:object_r:oppo_camera_prop:s0
 persist.sys.assert.panic    u:object_r:exported_system_prop:s0
 
 # Fingerprint
